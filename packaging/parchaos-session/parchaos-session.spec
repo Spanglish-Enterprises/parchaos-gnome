@@ -10,7 +10,7 @@
 
 Name:           parchaos-session
 Version:        1.0.0
-Release:        28%{?dist}
+Release:        29%{?dist}
 Summary:        ParchaOS Session Restore for GNOME Shell
 
 License:        GPL-3.0-or-later
@@ -20,6 +20,7 @@ Source1:        metadata.json
 Source2:        stylesheet.css
 Source3:        es.po
 Source4:        layouts.js
+Source5:        savefail.js
 Source90:       LICENSE
 
 BuildArch:      noarch
@@ -36,7 +37,7 @@ editors, note apps) come back with them.
 
 %prep
 mkdir -p src
-cp %{SOURCE0} %{SOURCE1} %{SOURCE2} %{SOURCE4} src/
+cp %{SOURCE0} %{SOURCE1} %{SOURCE2} %{SOURCE4} %{SOURCE5} src/
 cp -p %{SOURCE90} .
 
 %build
@@ -45,6 +46,7 @@ cp -p %{SOURCE90} .
 DEST=%{buildroot}%{_datadir}/gnome-shell/extensions/parchaos-session@parchaos.org
 install -Dm0644 src/extension.js "$DEST/extension.js"
 install -Dm0644 src/layouts.js "$DEST/layouts.js"
+install -Dm0644 src/savefail.js "$DEST/savefail.js"
 install -Dm0644 src/metadata.json "$DEST/metadata.json"
 install -Dm0644 src/stylesheet.css "$DEST/stylesheet.css"
 # Spanish (es_PR falls back to es). Another language: a Source line and one more msgfmt line.
@@ -57,6 +59,9 @@ msgfmt --check -o %{buildroot}%{_datadir}/locale/es/LC_MESSAGES/parchaos-session
 %{_datadir}/locale/es/LC_MESSAGES/parchaos-session.mo
 
 %changelog
+* Tue Dec 08 2026 ParchaOS packaging - 1.0.0-29
+- Ticket #205: a failed save (disk full, read-only) is logged as one short line, not a stack trace on every tick (240 traces in 47 minutes starved journald). Saving then waits 1 minute, doubling up to 10, and one line says when saving works again.
+
 * Mon Nov 09 2026 ParchaOS packaging - 1.0.0-28
 - Ticket #181: remembers window positions for each monitor setup (monitors known by EDID vendor, product and serial). When the same set of screens comes back (re-plugging, waking up, docking) every window returns to its monitor and place; a new setup keeps GNOME's placement. Kept in ~/.local/state/parchaos/window-layouts.json (last 8 setups). At login with a different setup than at logout, restored windows use that setup's remembered place or GNOME's.
 
