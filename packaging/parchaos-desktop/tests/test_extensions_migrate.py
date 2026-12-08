@@ -94,5 +94,27 @@ with tempfile.TemporaryDirectory() as d:
     check('could not save extensions-offered' in err.getvalue() and 'will retry at next login' in err.getvalue(), 'failed save is reported')
     check(read(path) == old, 'old file intact after a failed save in main()')
 
+    # An unreadable state file (here a directory) makes main() skip quietly:
+    # no raise, a message on stderr, nothing written.
+    bad = os.path.join(d, 'unreadable')
+    os.mkdir(bad)
+    mig.STATE_FILE = bad
+    calls = []
+    mig.write_state = lambda *args: calls.append(args)
+    mig.Gio.Settings.new = staticmethod(lambda schema: FakeSettings())
+    err = io.StringIO()
+    try:
+        with redirect_stderr(err):
+            mig.main()
+        raised = False
+    except OSError:
+        raised = True
+    finally:
+        mig.write_state = mig.write_state_real
+        mig.Gio.Settings.new = real_new
+    check(not raised, 'main() does not raise on an unreadable state file')
+    check('could not read extensions-offered' in err.getvalue(), 'failed read is reported')
+    check(not calls, 'nothing written after a failed read')
+
 print('extensions-migrate: all checks passed' if failures == 0 else f'extensions-migrate: {failures} check(s) failed')
 sys.exit(0 if failures == 0 else 1)
