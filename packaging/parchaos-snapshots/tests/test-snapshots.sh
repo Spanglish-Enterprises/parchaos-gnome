@@ -71,5 +71,32 @@ PARCHAOS_SNAPPER_CONFIG=pt-missing "$here/parchaos-snapper-dnf" pre
 check test $? -eq 0
 check test ! -e "$mnt/state2"
 
+# The monthly balance (#219): exits 0, logs before and after, warns when the
+# scratch filesystem (512M, far under 5 GiB) is short of unallocated space.
+out=$(PARCHAOS_BALANCE_MOUNT="$mnt/r" bash "$here/parchaos-btrfs-balance" 2>&1)
+check test $? -eq 0
+check grep -q "unallocated before: .* after: " <<<"$out"
+check grep -q "WARNING: only" <<<"$out"
+# With the warning limit at zero there is no warning.
+out=$(PARCHAOS_BALANCE_WARN_BYTES=0 PARCHAOS_BALANCE_MOUNT="$mnt/r" bash "$here/parchaos-btrfs-balance" 2>&1)
+check test $? -eq 0
+check grep -q "unallocated before" <<<"$out"
+check test -z "$(grep WARNING <<<"$out")"
+# Not Btrfs, or not a mount at all: quiet and exit 0.
+out=$(PARCHAOS_BALANCE_MOUNT=/dev/shm bash "$here/parchaos-btrfs-balance" 2>&1)
+check test $? -eq 0
+check test -z "$out"
+# A refused balance (a stub btrfs that fails) still exits 0.
+stub=$mnt/stub
+mkdir "$stub"
+printf '#!/bin/sh\nexit 1\n' >"$stub/btrfs"
+chmod +x "$stub/btrfs"
+PATH="$stub:$PATH" PARCHAOS_BALANCE_MOUNT="$mnt/r" bash "$here/parchaos-btrfs-balance" >/dev/null 2>&1
+check test $? -eq 0
+# The new script passes shellcheck.
+if command -v shellcheck >/dev/null 2>&1; then
+    check shellcheck "$here/parchaos-btrfs-balance"
+fi
+
 if [ "$failures" -eq 0 ]; then echo "snapshots: all checks passed"; else echo "snapshots: $failures check(s) failed"; fi
 [ "$failures" -eq 0 ]

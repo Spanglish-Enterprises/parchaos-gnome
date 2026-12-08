@@ -14,7 +14,7 @@
 
 Name:           parchaos-snapshots
 Version:        1
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Snapshots of your system and files, in the top bar
 
 License:        GPL-2.0-or-later
@@ -26,6 +26,9 @@ Source1:        parchaos-snapper-setup
 Source2:        parchaos-snapper-setup.service
 Source3:        parchaos-snapper-dnf
 Source4:        parchaos-snapper.actions
+Source5:        parchaos-btrfs-balance
+Source6:        parchaos-btrfs-balance.service
+Source7:        parchaos-btrfs-balance.timer
 
 BuildArch:      noarch
 BuildRequires:  glib2
@@ -73,9 +76,17 @@ install -d %{buildroot}%{_unitdir}/multi-user.target.wants
 ln -s ../parchaos-snapper-setup.service %{buildroot}%{_unitdir}/multi-user.target.wants/parchaos-snapper-setup.service
 install -Dm0644 %{SOURCE4} %{buildroot}%{_sysconfdir}/dnf/libdnf5-plugins/actions.d/parchaos-snapper.actions
 
+# Monthly light Btrfs balance (#219), enabled the same way.
+install -Dm0755 %{SOURCE5} %{buildroot}%{_libexecdir}/parchaos-btrfs-balance
+install -Dm0644 %{SOURCE6} %{buildroot}%{_unitdir}/parchaos-btrfs-balance.service
+install -Dm0644 %{SOURCE7} %{buildroot}%{_unitdir}/parchaos-btrfs-balance.timer
+install -d %{buildroot}%{_unitdir}/timers.target.wants
+ln -s ../parchaos-btrfs-balance.timer %{buildroot}%{_unitdir}/timers.target.wants/parchaos-btrfs-balance.timer
+
 %post
 # Set snapshots up now, so an existing install has them without a reboot.
 systemctl start parchaos-snapper-setup.service >/dev/null 2>&1 || :
+systemctl start parchaos-btrfs-balance.timer >/dev/null 2>&1 || :
 
 %files
 %license LICENSE
@@ -86,8 +97,15 @@ systemctl start parchaos-snapper-setup.service >/dev/null 2>&1 || :
 %{_unitdir}/parchaos-snapper-setup.service
 %{_unitdir}/multi-user.target.wants/parchaos-snapper-setup.service
 %config(noreplace) %{_sysconfdir}/dnf/libdnf5-plugins/actions.d/parchaos-snapper.actions
+%{_libexecdir}/parchaos-btrfs-balance
+%{_unitdir}/parchaos-btrfs-balance.service
+%{_unitdir}/parchaos-btrfs-balance.timer
+%{_unitdir}/timers.target.wants/parchaos-btrfs-balance.timer
 
 %changelog
+* Tue Dec 08 2026 ParchaOS packaging - 1-3
+- Monthly light Btrfs balance of nearly empty chunks, so the root cannot fill
+  with allocated-but-empty data chunks; warns under 5 GiB unallocated (#219).
 * Sun Nov 15 2026 ParchaOS packaging - 1-2
 - After an update, refresh the boot menu's earlier versions (#151).
 * Tue Sep 29 2026 ParchaOS packaging - 1-1
