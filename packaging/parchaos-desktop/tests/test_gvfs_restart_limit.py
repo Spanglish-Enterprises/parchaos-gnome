@@ -30,11 +30,7 @@ check(conf.has_option('Unit', 'StartLimitIntervalSec') and conf.get('Unit', 'Sta
       'Unit StartLimitIntervalSec=60')
 check(conf.has_option('Unit', 'StartLimitBurst') and conf.get('Unit', 'StartLimitBurst') == '5',
       'Unit StartLimitBurst=5')
-check(conf.has_option('Service', 'RestartSec') and conf.get('Service', 'RestartSec') == '2',
-      'Service RestartSec=2')
-check(not conf.has_option('Service', 'ExecStart'), 'ExecStart is not changed')
-check(not conf.has_option('Service', 'StartLimitBurst') and not conf.has_option('Unit', 'RestartSec'),
-      'keys are in their own sections only')
+check(not conf.has_section('Service'), 'no Restart= or ExecStart changes: only the start limit')
 
 with open(SPEC, encoding='utf-8') as f:
     spec = f.read()

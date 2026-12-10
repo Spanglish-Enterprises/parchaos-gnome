@@ -319,7 +319,7 @@ fi
 * Tue Dec 08 2026 ParchaOS packaging - 2026.09.23-99
 - Ticket #206: user-service drop-in for gvfs-metadata.service. A crash loop
   (SIGBUS more than 20 times in 11 seconds on a full disk) now backs off:
-  at most 5 starts in 60 seconds, 2 seconds between restarts.
+  at most 5 starts in 60 seconds.
 
 * Sun Nov 15 2026 ParchaOS packaging - 2026.09.23-98
 - Ticket #37: the ParchaOS repository follows the Fedora release
