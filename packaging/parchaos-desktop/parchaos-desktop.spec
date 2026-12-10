@@ -62,7 +62,7 @@
 
 Name:           parchaos-desktop
 Version:        2026.09.23
-Release:        98%{?dist}
+Release:        99%{?dist}
 Summary:        ParchaOS (GNOME) desktop meta-package -- installing/updating this pulls in the full profile
 
 License:        GPL-3.0-or-later
@@ -94,6 +94,8 @@ Source31:       parchaos-phone-guard.service
 # the kernel command line (ticket #115).
 Source9:        parchaos-safe-mode
 Source10:       parchaos-safe-mode.service
+# Back off when gvfs-metadata crashes in a loop (ticket #206).
+Source11:       10-parchaos-restart-limit.conf
 Source90:       LICENSE
 BuildArch:      noarch
 Requires(post): dconf
@@ -215,6 +217,7 @@ install -Dm0644 %{SOURCE31} %{buildroot}%{_userunitdir}/parchaos-phone-guard.ser
 install -Dm0644 %{SOURCE5} %{buildroot}%{_userunitdir}/parchaos-extensions-migrate.service
 install -Dm0755 %{SOURCE9} %{buildroot}%{_libexecdir}/parchaos-safe-mode
 install -Dm0644 %{SOURCE10} %{buildroot}%{_unitdir}/parchaos-safe-mode.service
+install -Dm0644 %{SOURCE11} %{buildroot}%{_userunitdir}/gvfs-metadata.service.d/10-parchaos-restart-limit.conf
 # Enabled by a packaged symlink (as the user units below are), not by
 # %%systemd_post: that only enables on a first install, so an upgrade from a
 # release without this unit would leave it off.
@@ -308,9 +311,16 @@ fi
 %{_libexecdir}/parchaos-safe-mode
 %{_unitdir}/parchaos-safe-mode.service
 %{_unitdir}/multi-user.target.wants/parchaos-safe-mode.service
+%dir %{_userunitdir}/gvfs-metadata.service.d
+%{_userunitdir}/gvfs-metadata.service.d/10-parchaos-restart-limit.conf
 %{_sysconfdir}/dconf/db/local.d/05-parchaos-desktop
 
 %changelog
+* Tue Dec 08 2026 ParchaOS packaging - 2026.09.23-99
+- Ticket #206: user-service drop-in for gvfs-metadata.service. A crash loop
+  (SIGBUS more than 20 times in 11 seconds on a full disk) now backs off:
+  at most 5 starts in 60 seconds.
+
 * Sun Nov 15 2026 ParchaOS packaging - 2026.09.23-98
 - Ticket #37: the ParchaOS repository follows the Fedora release
   (baseurl with $releasever in the dnf5 override). ISO installs had
