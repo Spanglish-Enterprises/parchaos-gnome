@@ -1,0 +1,77 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Light Btrfs balance of the root filesystem (ticket #219).
+#
+# Run by parchaos-btrfs-balance.timer. Btrfs hands out space to data and
+# metadata in chunks. Data chunks that end up nearly empty still hold their
+# space, and when no unallocated space is left Btrfs cannot make a metadata
+# chunk: writes fail with "No space left on device" with plenty of room free.
+# Giving the nearly empty chunks back keeps that from happening.
+#
+# Never fails: a balance that is refused (for example a swapfile pinning block
+# groups) is only logged. Does nothing when / is not Btrfs.
+set -u
+
+# Overridable for the tests.
+MOUNT=${PARCHAOS_BALANCE_MOUNT:-/}
+WARN_BYTES=${PARCHAOS_BALANCE_WARN_BYTES:-$((5 * 1024 * 1024 * 1024))}
+HEAVY_PERCENT=${PARCHAOS_BALANCE_HEAVY_PERCENT:-10}
+
+log() { logger -t parchaos-btrfs-balance -- "$*"; echo "$*"; }
+
+# Prints "unallocated size" in bytes, or nothing when it cannot be read.
+space() {
+    btrfs filesystem usage -b "$MOUNT" 2>/dev/null | awk '
+        /Device size:/        { size = $NF }
+        /Device unallocated:/ { free = $NF }
+        END { if (size > 0 && free != "") print free, size }'
+}
+
+# Warns when unallocated space is under the limit.
+warn_if_low() {
+    local free=$1
+    if [ "$free" -lt "$WARN_BYTES" ]; then
+        logger -t parchaos-btrfs-balance -p user.warning -- \
+            "only $((free / 1048576)) MiB of unallocated Btrfs space is left on $MOUNT; writes can fail with no space left on device"
+        echo "WARNING: only $((free / 1048576)) MiB unallocated on $MOUNT"
+    fi
+}
+
+main() {
+    command -v btrfs >/dev/null 2>&1 || return 0
+    [ "$(findmnt -no FSTYPE --target "$MOUNT" 2>/dev/null)" = btrfs ] || return 0
+
+    local free size
+    read -r free size < <(space)
+    if [ -z "${free:-}" ]; then
+        log "could not read the Btrfs space usage of $MOUNT; skipping"
+        return 0
+    fi
+    local before=$free
+
+    if ! btrfs balance start -dusage=10 -musage=10 "$MOUNT" >/dev/null 2>&1; then
+        log "balance of $MOUNT was refused or failed (-dusage=10 -musage=10); leaving it"
+    fi
+
+    # Still tight (under 10 percent unallocated)? Take chunks up to 30 percent full.
+    read -r free size < <(space)
+    if [ -n "${free:-}" ] && [ $((free * 100)) -lt $((size * HEAVY_PERCENT)) ]; then
+        if ! btrfs balance start -dusage=30 "$MOUNT" >/dev/null 2>&1; then
+            log "balance of $MOUNT was refused or failed (-dusage=30); leaving it"
+        fi
+        read -r free size < <(space)
+    fi
+
+    if [ -z "${free:-}" ]; then
+        log "unallocated before: $before bytes; after: unknown"
+        return 0
+    fi
+    log "unallocated before: $before bytes; after: $free bytes (of $size)"
+    warn_if_low "$free"
+}
+
+# Sourced by the tests.
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+    main || true
+    exit 0
+fi

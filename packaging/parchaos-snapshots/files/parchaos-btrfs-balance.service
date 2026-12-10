@@ -1,0 +1,10 @@
+[Unit]
+Description=Give back nearly empty Btrfs chunks
+ConditionPathExists=/usr/bin/btrfs
+RequiresMountsFor=/
+
+[Service]
+Type=oneshot
+Nice=19
+IOSchedulingClass=idle
+ExecStart=/usr/libexec/parchaos-btrfs-balance
