@@ -55,7 +55,7 @@ Version:        51.1
 %else
 Version:        50.4
 %endif
-Release:        %autorelease -e parchaos3
+Release:        %autorelease -e parchaos4
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPL-2.0-or-later AND CC0-1.0

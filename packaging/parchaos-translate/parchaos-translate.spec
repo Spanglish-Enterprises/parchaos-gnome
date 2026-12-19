@@ -16,7 +16,7 @@
 
 Name:           parchaos-translate
 Version:        1.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Translate selected text between English and Spanish on this computer
 
 License:        GPL-3.0-or-later

@@ -68,7 +68,7 @@
 
 Name:           parchaos-gnome-calamares-config
 Version:        2026.09.23
-Release:        34%{?dist}
+Release:        35%{?dist}
 Summary:        ParchaOS (GNOME) Calamares installer branding and module configuration
 
 License:        GPL-3.0-or-later AND CC0-1.0 AND CC-BY-SA-4.0

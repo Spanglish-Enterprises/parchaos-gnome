@@ -1,6 +1,6 @@
 Name:           parchaos-app-store
 Version:        1.0.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        ParchaOS App Store integrations and helpers
 
 License:        GPL-3.0-or-later

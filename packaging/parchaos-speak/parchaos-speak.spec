@@ -7,7 +7,7 @@
 
 Name:           parchaos-speak
 Version:        1.0.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Read the selected text aloud on the ParchaOS desktop
 
 License:        GPL-3.0-or-later

@@ -9,7 +9,7 @@
 
 Name:           parchaos-reader
 Version:        1.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Read any text in a calm window, aloud with each word highlighted
 
 License:        GPL-3.0-or-later

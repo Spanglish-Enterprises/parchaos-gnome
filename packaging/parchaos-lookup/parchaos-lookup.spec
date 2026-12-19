@@ -9,7 +9,7 @@
 
 Name:           parchaos-lookup
 Version:        1.0.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Look up the text in any part of the screen on ParchaOS
 
 License:        GPL-3.0-or-later

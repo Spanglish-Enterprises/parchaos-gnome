@@ -1,6 +1,6 @@
 Name:           parchaos-gaming
 Version:        1.0.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Gaming on ParchaOS: Flathub game launchers, gamemode, gamescope and Game Mode
 License:        GPL-3.0-or-later
 URL:            https://github.com/Spanglish-Enterprises/parchaos-gnome

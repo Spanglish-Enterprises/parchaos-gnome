@@ -16,7 +16,7 @@
 
 Name:           parchaos-clipboard
 Version:        1
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Clipboard history in the top bar
 
 License:        MIT

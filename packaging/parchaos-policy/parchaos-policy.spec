@@ -8,7 +8,7 @@
 
 Name:           parchaos-policy
 Version:        1.0.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Set and lock ParchaOS settings for a school or office from one file
 
 License:        GPL-3.0-or-later

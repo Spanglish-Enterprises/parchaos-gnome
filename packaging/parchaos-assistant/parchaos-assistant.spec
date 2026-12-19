@@ -1,6 +1,6 @@
 Name:           parchaos-assistant
 Version:        1.0.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Parcha Assistant: a chat window backed by a local model or Claude
 License:        GPL-3.0-or-later
 URL:            https://github.com/Spanglish-Enterprises/parchaos-gnome

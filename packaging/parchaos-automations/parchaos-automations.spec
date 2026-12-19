@@ -8,7 +8,7 @@
 
 Name:           parchaos-automations
 Version:        1.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Let the computer do things for you at a time or when something happens
 
 License:        GPL-3.0-or-later
