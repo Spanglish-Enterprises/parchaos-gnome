@@ -27,6 +27,7 @@
 # Original code for ParchaOS, GPL-3.0-or-later.
 
 import os
+import sys
 
 import gi
 
@@ -45,6 +46,24 @@ def safe_mode():
         return False
 
 
+def write_state(path, uuids):
+    # Write a temp file next to the state file and rename it over, so a
+    # failed or interrupted write never leaves a truncated state file.
+    tmp = path + '.tmp'
+    try:
+        with open(tmp, 'w') as f:
+            f.write('\n'.join(sorted(uuids)) + '\n')
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
 def main():
     settings = Gio.Settings.new('org.gnome.shell')
     if settings.get_boolean('disable-user-extensions') and not safe_mode():
@@ -56,8 +75,13 @@ def main():
     first_run = not os.path.exists(STATE_FILE)
     offered = set()
     if not first_run:
-        with open(STATE_FILE) as f:
-            offered = {line.strip() for line in f if line.strip()}
+        try:
+            with open(STATE_FILE) as f:
+                offered = {line.strip() for line in f if line.strip()}
+        except OSError as err:
+            # Not a first run, and we don't know what was offered: add nothing.
+            print(f'could not read extensions-offered: {err}, skipping extensions this login', file=sys.stderr)
+            return
 
     user_value = settings.get_user_value('enabled-extensions')
     if user_value is not None:
@@ -76,9 +100,11 @@ def main():
             Gio.Settings.sync()
             print('enabled:', ' '.join(added))
 
-    os.makedirs(STATE_DIR, exist_ok=True)
-    with open(STATE_FILE, 'w') as f:
-        f.write('\n'.join(sorted(offered | set(defaults))) + '\n')
+    try:
+        os.makedirs(STATE_DIR, exist_ok=True)
+        write_state(STATE_FILE, offered | set(defaults))
+    except OSError as err:
+        print(f'could not save extensions-offered: {err}, will retry at next login', file=sys.stderr)
 
 
 if __name__ == '__main__':
