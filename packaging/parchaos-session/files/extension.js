@@ -27,7 +27,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as BoxPointer from 'resource:///org/gnome/shell/ui/boxpointer.js';
 import * as EndSessionDialog from 'resource:///org/gnome/shell/ui/endSessionDialog.js';
 import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
-import {WindowLayouts, isMaximized, maximize, unmaximize} from './layouts.js';
+import {WindowLayouts, guardedWrite, isExpectedIoError, isMaximized, maximize, unmaximize} from './layouts.js';
+import {SaveGuard} from './savefail.js';
 import Gettext from 'gettext';
 
 // Translations (tickets #146/#53), bound to the domain directly like the menu bar.
@@ -83,6 +84,7 @@ export default class ParchaSessionExtension extends Extension {
         this._sources = new Set();
         this._windowHandlers = new Map();  // window -> shown handler id
         this._ending = false;
+        this._saveGuard = new SaveGuard(isExpectedIoError);
         this._hookEndSession();
         this._hookLogind();
         this._hookUpdateNotice();
@@ -110,7 +112,7 @@ export default class ParchaSessionExtension extends Extension {
     }
 
     disable() {
-        this._save();
+        this._save(true);
         this._layouts?.destroy();
         this._layouts = null;
         if (this._saveId)
@@ -735,7 +737,7 @@ export default class ParchaSessionExtension extends Extension {
         return entries;
     }
 
-    _save() {
+    _save(force = false) {
         if (Main.sessionMode.isLocked || this._ending)
             return;
         // While logging out, apps close one by one within a few seconds;
@@ -749,16 +751,14 @@ export default class ParchaSessionExtension extends Extension {
         } else {
             this._emptyTicks = 0;
         }
-        try {
+        guardedWrite(this._saveGuard, 'the session', force, () => {
             GLib.mkdir_with_parents(STATE_DIR, 0o700);
             GLib.file_set_contents(STATE_FILE, JSON.stringify({
                 version: 1,
                 saved: Date.now(),
                 windows: this._snapshot(),
             }));
-        } catch (e) {
-            logError(e, 'parchaos-session: could not save the session');
-        }
+        });
     }
 
     _load() {

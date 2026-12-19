@@ -15,6 +15,39 @@ import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import {SaveGuard} from './savefail.js';
+
+/** Disk full, read-only, no permission...: expected, so one short line is enough (no stack trace). */
+export function isExpectedIoError(e) {
+    if (!(e instanceof GLib.Error))
+        return false;
+    return [GLib.FileError.NOSPC, GLib.FileError.ROFS, GLib.FileError.ACCES, GLib.FileError.PERM,
+        GLib.FileError.IO, GLib.FileError.NOENT, GLib.FileError.NOTDIR].some(c => e.matches(GLib.FileError, c));
+}
+
+/**
+ * Writes a state file; on failure logs once per streak and backs off (see savefail.js).
+ * `force` skips the wait (the last save when the extension is disabled). Returns true if saved.
+ */
+export function guardedWrite(guard, what, force, write) {
+    const now = GLib.get_monotonic_time() / 1000;
+    if (!force && !guard.due(now))
+        return false;
+    try {
+        write();
+    } catch (e) {
+        const kind = guard.failed(e, now);
+        const retry = `trying again in ${guard.delay() / 1000} s or more`;
+        if (kind === 'expected')
+            console.warn(`parchaos-session: could not save ${what} (${e.message}); ${retry}`);
+        else if (kind === 'unexpected')
+            logError(e, `parchaos-session: could not save ${what}; ${retry}`);
+        return false;
+    }
+    if (guard.succeeded())
+        console.log(`parchaos-session: saving ${what} works again`);
+    return true;
+}
 
 const STATE_DIR = GLib.build_filenamev([GLib.get_user_state_dir(), 'parchaos']);
 export const LAYOUTS_FILE = GLib.getenv('PARCHAOS_LAYOUTS_FILE') ??
@@ -117,6 +150,7 @@ function appIdOf(win) {
 export class WindowLayouts {
     constructor() {
         this._sets = this._load();
+        this._saveGuard = new SaveGuard(isExpectedIoError);
         this._sources = new Set();
         this._settleUntil = 0;
         this._key = this._currentKey();
@@ -160,7 +194,7 @@ export class WindowLayouts {
     }
 
     /** Remember where every window is, under the current monitor setup. */
-    record() {
+    record(force = false) {
         if (Main.sessionMode.isLocked || GLib.get_monotonic_time() / 1000 < this._settleUntil)
             return;
         const byIndex = new Map(monitors().map(m => [m.index, m.id]));
@@ -190,7 +224,7 @@ export class WindowLayouts {
         const earlier = (this._sets[this._key]?.windows ?? []).filter(e => e.login !== LOGIN &&
             !windows.some(w => w.app && w.app === e.app));
         this._sets[this._key] = {saved: Date.now(), windows: [...windows, ...earlier]};
-        this._save();
+        this._save(force);
     }
 
     _onMonitorsChanged() {
@@ -264,20 +298,18 @@ export class WindowLayouts {
         }
     }
 
-    _save() {
+    _save(force = false) {
         const keys = Object.keys(this._sets).sort((a, b) => this._sets[b].saved - this._sets[a].saved);
         for (const key of keys.slice(MAX_SETS))
             delete this._sets[key];
-        try {
+        guardedWrite(this._saveGuard, 'window layouts', force, () => {
             GLib.mkdir_with_parents(GLib.path_get_dirname(LAYOUTS_FILE), 0o700);
             GLib.file_set_contents(LAYOUTS_FILE, JSON.stringify({version: 1, sets: this._sets}));
-        } catch (e) {
-            logError(e, 'parchaos-session: could not save window layouts');
-        }
+        });
     }
 
     destroy() {
-        this.record();
+        this.record(true);
         Main.layoutManager.disconnectObject(this);
         global.display.disconnectObject(this);
         for (const win of global.display.list_all_windows())
