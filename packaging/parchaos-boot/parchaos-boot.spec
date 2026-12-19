@@ -1,6 +1,6 @@
 Name:           parchaos-boot
 Version:        1.1.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        ParchaOS boot menu: new kernels and earlier versions
 License:        GPL-3.0-or-later
 URL:            https://github.com/Spanglish-Enterprises/parchaos-gnome

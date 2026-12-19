@@ -14,7 +14,7 @@
 
 Name:           parchaos-snapshots
 Version:        1
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Snapshots of your system and files, in the top bar
 
 License:        GPL-2.0-or-later

@@ -8,7 +8,7 @@
 
 Name:           parchaos-bring
 Version:        1.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Bring your files and bookmarks from another computer
 
 License:        GPL-3.0-or-later

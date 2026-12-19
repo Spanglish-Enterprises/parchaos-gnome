@@ -6,7 +6,7 @@
 
 Name:           parchaos-ambient
 Version:        1.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Ambient Sounds: rain, ocean, stream, night and noise, with a timer
 License:        GPL-3.0-or-later
 URL:            https://github.com/Spanglish-Enterprises/parchaos-gnome

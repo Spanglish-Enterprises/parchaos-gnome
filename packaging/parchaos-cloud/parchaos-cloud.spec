@@ -34,7 +34,7 @@
 
 Name:           parchaos-cloud
 Version:        2.0.0
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        ParchaOS's cloud drives -- rclone-backed cloud storage under ~/Cloud
 
 License:        GPL-3.0-or-later

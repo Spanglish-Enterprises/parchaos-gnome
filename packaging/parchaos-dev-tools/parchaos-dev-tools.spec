@@ -1,6 +1,6 @@
 Name:           parchaos-dev-tools
 Version:        1.0.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        First-class developer tooling integration for ParchaOS
 
 License:        GPL-3.0-or-later

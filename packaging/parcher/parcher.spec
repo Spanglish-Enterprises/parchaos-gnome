@@ -54,7 +54,7 @@
 
 Name:           parcher
 Version:        48.7
-Release:        41%{?dist}
+Release:        42%{?dist}
 Summary:        Parcher — ParchaOS's fork of GNOME Files (Nautilus)
 
 License:        GPL-3.0-or-later

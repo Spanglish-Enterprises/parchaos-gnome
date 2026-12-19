@@ -8,7 +8,7 @@
 
 Name:           parchaos-nearby
 Version:        1.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Send files to nearby computers and phones, and receive them
 
 License:        GPL-3.0-or-later

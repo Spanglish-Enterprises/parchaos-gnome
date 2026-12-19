@@ -9,7 +9,7 @@
 
 Name:           parchaos-image-search
 Version:        1.0.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Find your pictures by what is in them
 
 License:        GPL-3.0-or-later

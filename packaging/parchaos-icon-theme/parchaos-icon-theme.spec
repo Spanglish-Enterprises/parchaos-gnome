@@ -13,7 +13,7 @@
 
 Name:           parchaos-icon-theme
 Version:        2026.09.23
-Release:        25%{?dist}
+Release:        26%{?dist}
 Summary:        ParchaOS icon theme (original drawings over Adwaita)
 
 License:        CC-BY-SA-4.0

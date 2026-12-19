@@ -24,7 +24,7 @@
 
 Name:           parchaos-focus-schedule
 Version:        1.1.0
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Recurring nightly Do Not Disturb schedule (22:00-08:00 by default)
 
 License:        GPL-3.0-or-later

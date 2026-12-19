@@ -1,6 +1,6 @@
 Name:           parchaos-android
 Version:        1.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Android Apps: set up Waydroid and manage Android apps
 License:        GPL-3.0-or-later
 URL:            https://github.com/Spanglish-Enterprises/parchaos-gnome

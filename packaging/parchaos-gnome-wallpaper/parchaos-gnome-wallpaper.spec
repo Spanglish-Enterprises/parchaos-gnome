@@ -14,7 +14,7 @@
 
 Name:           parchaos-gnome-wallpaper
 Version:        2026.09.23
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        ParchaOS (GNOME) desktop wallpapers
 
 License:        CC-BY-SA-4.0

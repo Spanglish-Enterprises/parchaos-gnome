@@ -8,7 +8,7 @@
 
 Name:           parchaos-widgets
 Version:        1.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Weather, calendar, notes and clock widgets on the ParchaOS desktop
 
 License:        GPL-3.0-or-later

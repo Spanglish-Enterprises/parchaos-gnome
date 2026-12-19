@@ -10,7 +10,7 @@
 
 Name:           parchaos-dictation
 Version:        1.0.0
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Local voice dictation for the ParchaOS desktop
 
 License:        GPL-3.0-or-later
