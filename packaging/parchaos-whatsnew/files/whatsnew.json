@@ -1,51 +1,51 @@
 {
-  "version": "2026.10",
+  "version": "2026.12",
   "title": "What's new in ParchaOS",
   "title_es": "Novedades de ParchaOS",
   "intro": "Here is what changed since the last big update.",
   "intro_es": "Esto es lo que cambió desde la última actualización grande.",
   "entries": [
     {
-      "icon": "weather-few-clouds-symbolic",
-      "title": "Parcha Sky, a new weather app",
-      "title_es": "Parcha Sky, una nueva app del tiempo",
-      "text": "A living sky that follows the real weather where you are: rain in the next hour from radar, hurricanes, alerts, the best time to go outside, and Parchi, who dresses for the weather.",
-      "text_es": "Un cielo vivo que sigue el tiempo real donde estás: la lluvia de la próxima hora según el radar, huracanes, alertas, la mejor hora para salir, y Parchi, que se viste según el tiempo."
+      "icon": "preferences-desktop-display-symbolic",
+      "title": "Your windows remember each screen setup",
+      "title_es": "Tus ventanas recuerdan cada combinación de pantallas",
+      "text": "Unplug a monitor and plug it back in, wake your computer, or dock it again, and every window goes back to the screen and place where you left it. A screen setup you have not used before starts with the usual placement.",
+      "text_es": "Desconecta un monitor y vuelve a conectarlo, despierta tu computadora o acóplala otra vez, y cada ventana regresa a la pantalla y al lugar donde la dejaste. Una combinación de pantallas que no habías usado empieza con la colocación de siempre."
     },
     {
-      "icon": "weather-showers-symbolic",
-      "title": "The weather in the menu bar",
-      "title_es": "El tiempo en la barra de menús",
-      "text": "Click the temperature to see the next five hours, any warning and two other places, and open Parcha Sky from there.",
-      "text_es": "Toca la temperatura para ver las próximas cinco horas, cualquier aviso y otros dos lugares, y abre Parcha Sky desde ahí."
+      "icon": "drive-harddisk-symbolic",
+      "title": "Quieter when the disk is full",
+      "title_es": "Más tranquilo cuando el disco está lleno",
+      "text": "If your session cannot be saved because the disk is full or read-only, ParchaOS now says so once, waits, and tries again later instead of filling the system log. It tells you when saving works again.",
+      "text_es": "Si tu sesión no se puede guardar porque el disco está lleno o es de solo lectura, ParchaOS ahora lo avisa una sola vez, espera y lo intenta más tarde en vez de llenar el registro del sistema. Te avisa cuando vuelve a poder guardar."
     },
     {
-      "icon": "applications-graphics-symbolic",
-      "title": "Choose how clear the glass is",
-      "title_es": "Elige qué tan transparente es el cristal",
-      "text": "In Settings, Appearance, slide from Clear to Tinted and watch the whole desktop follow. Reset puts it back.",
-      "text_es": "En Ajustes, Apariencia, desliza de Transparente a Tintado y mira cómo todo el escritorio te sigue. Restablecer lo deja como estaba."
+      "icon": "software-update-available-symbolic",
+      "title": "Safer extensions after an update",
+      "title_es": "Extensiones más seguras después de una actualización",
+      "text": "When an update moves your desktop extensions to a new version, the list of what was already moved is now saved safely, so a full disk or a sudden shutdown no longer leaves it half-written.",
+      "text_es": "Cuando una actualización pasa tus extensiones del escritorio a una versión nueva, la lista de lo que ya se pasó ahora se guarda de forma segura, así que un disco lleno o un apagón repentino ya no la dejan a medias."
     },
     {
-      "icon": "view-grid-symbolic",
-      "title": "Control Center, your way",
-      "title_es": "El Centro de control, a tu manera",
-      "text": "Edit Controls lets you add, remove, resize and rearrange tiles. It suggests the controls you use most, and that learning stays on your computer.",
-      "text_es": "Editar controles te deja añadir, quitar, cambiar de tamaño y mover mosaicos. Sugiere los que más usas, y lo que aprende se queda en tu computadora."
+      "icon": "document-revert-symbolic",
+      "title": "Start from an earlier version",
+      "title_es": "Inicia desde una versión anterior",
+      "text": "If an update does not go well, pick an earlier version of ParchaOS from the boot menu. You can keep it, or go back to the newest one.",
+      "text_es": "Si una actualización no sale bien, elige una versión anterior de ParchaOS en el menú de arranque. Puedes quedarte con ella o volver a la más nueva."
     },
     {
-      "icon": "preferences-desktop-theme-symbolic",
-      "title": "A look that is all ours",
-      "title_es": "Un aspecto totalmente nuestro",
-      "text": "New shapes for Control Center, the weather popover, the file manager and its tags, and a new icon set made for ParchaOS.",
-      "text_es": "Formas nuevas para el Centro de control, la ventana del tiempo, el administrador de archivos y sus etiquetas, y un juego de iconos nuevo hecho para ParchaOS."
+      "icon": "document-send-symbolic",
+      "title": "Send files to nearby devices",
+      "title_es": "Envía archivos a dispositivos cercanos",
+      "text": "In the file manager, use Share, Send to Nearby Device to send files and folders to computers and phones on your network, with no account. You can receive them too.",
+      "text_es": "En el administrador de archivos, usa Compartir, Enviar a un dispositivo cercano para mandar archivos y carpetas a computadoras y teléfonos de tu red, sin cuenta. También puedes recibirlos."
     },
     {
-      "icon": "computer-symbolic",
-      "title": "ParchaOS on ARM",
-      "title_es": "ParchaOS en ARM",
-      "text": "There is now an ARM64 image for virtual machines on ARM computers, built from the same packages.",
-      "text_es": "Ahora hay una imagen ARM64 para máquinas virtuales en computadoras ARM, hecha con los mismos paquetes."
+      "icon": "preferences-desktop-locale-symbolic",
+      "title": "Translate any text you select",
+      "title_es": "Traduce cualquier texto que selecciones",
+      "text": "Select text in any app and press Ctrl+Alt+T to see it in English or Spanish. The translation happens on your computer, so your text stays with you.",
+      "text_es": "Selecciona texto en cualquier app y pulsa Ctrl+Alt+T para verlo en inglés o español. La traducción se hace en tu computadora, así que tu texto se queda contigo."
     }
   ]
 }
